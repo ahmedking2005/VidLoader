@@ -19,9 +19,10 @@
         <item name="colorOutlineVariant">@color/ios_separator</item>
         <item name="colorError">@color/ios_red</item>
         <item name="android:colorBackground">@color/ios_background</item>
+        <item name="android:windowBackground">@drawable/bg_glow</item>
         <item name="android:statusBarColor">@color/ios_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:navigationBarColor">@color/ios_surface</item>
+        <item name="android:navigationBarColor">@color/ios_background</item>
         <item name="materialCardViewStyle">@style/Widget.VidLoader.Card</item>
         <item name="materialButtonStyle">@style/Widget.VidLoader.Button</item>
         <item name="materialButtonOutlinedStyle">@style/Widget.VidLoader.Button.Outlined</item>

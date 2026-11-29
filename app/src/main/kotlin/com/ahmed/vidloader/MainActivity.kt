@@ -20,6 +20,7 @@ import com.ahmed.vidloader.ui.HomeFragment
 import com.ahmed.vidloader.ui.LibraryFragment
 import com.ahmed.vidloader.ui.SettingsFragment
 import com.ahmed.vidloader.util.FormatUtils
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -41,8 +42,13 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // Paused jobs persist on disk across process death; seed the shared
-        // flow so the library's «تنزيلات موقوفة» section is correct immediately.
-        DownloadCenter.pausedJobs.value = PausedJobsRepository(this).load()
+        // flow so the library's «تنزيلات موقوفة» section fills in. v1.14
+        // perf: the JSON read used to run on the main thread inside
+        // onCreate (cold-start path) — it now loads on Dispatchers.IO and
+        // publishes to the same flow when ready.
+        lifecycleScope.launch(Dispatchers.IO) {
+            DownloadCenter.pausedJobs.value = PausedJobsRepository(this@MainActivity).load()
+        }
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()

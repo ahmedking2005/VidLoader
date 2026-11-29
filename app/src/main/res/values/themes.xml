@@ -19,21 +19,23 @@
         <item name="colorOutlineVariant">@color/ios_separator</item>
         <item name="colorError">@color/ios_red</item>
         <item name="android:colorBackground">@color/ios_background</item>
+        <item name="android:windowBackground">@drawable/bg_glow</item>
         <item name="android:statusBarColor">@color/ios_background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:navigationBarColor">@color/ios_surface</item>
+        <item name="android:navigationBarColor">@color/ios_background</item>
         <item name="materialCardViewStyle">@style/Widget.VidLoader.Card</item>
         <item name="materialButtonStyle">@style/Widget.VidLoader.Button</item>
         <item name="materialButtonOutlinedStyle">@style/Widget.VidLoader.Button.Outlined</item>
         <item name="bottomNavigationStyle">@style/Widget.VidLoader.BottomNavigation</item>
     </style>
 
-    <!-- Grouped iOS-style card: rounded 18dp, hairline separator, no shadow. -->
+    <!-- v1.14: frosted glass card — translucent fill over the glow
+         background, hairline border, 24dp radius, no shadow. -->
     <style name="Widget.VidLoader.Card" parent="Widget.Material3.CardView.Filled">
-        <item name="cardBackgroundColor">@color/ios_surface</item>
-        <item name="cardCornerRadius">18dp</item>
+        <item name="cardBackgroundColor">@color/glass_surface</item>
+        <item name="cardCornerRadius">24dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">@color/ios_separator</item>
+        <item name="strokeColor">@color/glass_stroke</item>
         <item name="strokeWidth">1dp</item>
     </style>
 
@@ -61,30 +63,57 @@
         <item name="thumbTint">@color/ios_switch_thumb</item>
     </style>
 
-    <!-- Frosted bottom bar: translucent surface colour over the app background. -->
+    <!-- v1.14: floating glass bottom bar — the layout supplies the
+         bg_glass_nav drawable and its own elevation; no tint here so the
+         translucent fill is not flattened. -->
     <style name="Widget.VidLoader.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
-        <item name="backgroundTint">@color/ios_nav_background</item>
-        <item name="elevation">8dp</item>
+        <item name="elevation">0dp</item>
     </style>
 
     <style name="Widget.VidLoader.TabLayout" parent="Widget.Material3.TabLayout">
-        <item name="tabBackground">@color/ios_background</item>
+        <item name="tabBackground">@android:color/transparent</item>
         <item name="tabIndicatorColor">@color/primary</item>
         <item name="tabSelectedTextColor">@color/primary</item>
         <item name="tabTextColor">@color/ios_text_secondary</item>
     </style>
 
-    <!-- Spotlight-style capsule input: grey fill, fully rounded, no box stroke. -->
+    <!-- v1.14: glass capsule input — translucent fill, fully rounded. -->
     <style name="Widget.VidLoader.TextInputLayout" parent="Widget.Material3.TextInputLayout.FilledBox">
-        <item name="boxBackgroundColor">@color/ios_fill</item>
-        <item name="boxCornerRadiusTopStart">24dp</item>
-        <item name="boxCornerRadiusTopEnd">24dp</item>
-        <item name="boxCornerRadiusBottomStart">24dp</item>
-        <item name="boxCornerRadiusBottomEnd">24dp</item>
+        <item name="boxBackgroundColor">@color/glass_fill</item>
+        <item name="boxCornerRadiusTopStart">28dp</item>
+        <item name="boxCornerRadiusTopEnd">28dp</item>
+        <item name="boxCornerRadiusBottomStart">28dp</item>
+        <item name="boxCornerRadiusBottomEnd">28dp</item>
         <item name="boxStrokeWidth">0dp</item>
         <item name="boxStrokeWidthFocused">2dp</item>
         <item name="boxStrokeColor">@color/primary</item>
         <item name="hintTextColor">@color/ios_text_secondary</item>
+    </style>
+
+    <!-- v1.14: Shaghal/iOS typography — large bold screen titles instead of
+         the small Material toolbar look. -->
+    <style name="TextAppearance.VidLoader.LargeTitle" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ios_text_primary</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.VidLoader.ScreenTitle" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ios_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.VidLoader.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ios_text_primary</item>
+    </style>
+
+    <!-- Grouped-list section header: small caps, secondary colour. -->
+    <style name="TextAppearance.VidLoader.SectionHeader" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/ios_text_secondary</item>
     </style>
 
     <!-- Invisible trampoline used by the share-sheet entry (ShareActivity). -->

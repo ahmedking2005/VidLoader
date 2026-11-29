@@ -5,6 +5,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.ahmed.vidloader.R
 import com.ahmed.vidloader.data.LibraryItem
@@ -24,10 +25,27 @@ class LibraryAdapter(
     private val onConvertCompress: (LibraryItem) -> Unit = {}
 ) : RecyclerView.Adapter<LibraryAdapter.Holder>() {
 
+    /**
+     * v1.14 perf: the setter runs on every search keystroke, sort change and
+     * refresh; it used to invalidate and rebind the whole list each time.
+     * Diffing by item id means only rows that actually appeared, vanished,
+     * moved or changed (e.g. a resolved size) rebind. Selection toggles keep
+     * their own notifyDataSetChanged below — they signal selection state,
+     * not item changes.
+     */
     var items: List<LibraryItem> = emptyList()
         set(value) {
+            val old = field
             field = value
-            notifyDataSetChanged()
+            DiffUtil.calculateDiff(object : DiffUtil.Callback() {
+                override fun getOldListSize(): Int = old.size
+                override fun getNewListSize(): Int = value.size
+                override fun areItemsTheSame(oldPos: Int, newPos: Int): Boolean =
+                    old[oldPos].id == value[newPos].id
+
+                override fun areContentsTheSame(oldPos: Int, newPos: Int): Boolean =
+                    old[oldPos] == value[newPos]
+            }).dispatchUpdatesTo(this)
         }
 
     /** Multi-select state for bulk delete (v1.8); scoped to this list only. */

@@ -17,4 +17,10 @@
     <color name="ios_fill">#262628</color>
     <color name="ios_nav_background">#E61C1C1E</color>
     <color name="ios_primary_container">#0B3D66</color>
+
+    <!-- v1.14: Shaghal glass tokens (dark) — sheet fill matches Shaghal's
+         GlassSheet dark colour 0xEB141418; stroke is white at 16%. -->
+    <color name="glass_surface">#EB141418</color>
+    <color name="glass_fill">#991C1C1E</color>
+    <color name="glass_stroke">#29FFFFFF</color>
 </resources>

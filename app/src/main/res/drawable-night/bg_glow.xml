@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.14: Shaghal living background (dark) — pure-black base plus three
+     soft radial glow orbs at full strength, mirroring glass.dart:
+     violet #6A4DFF @0.42 top-left, blue #0A84FF @0.32 mid-right,
+     pink #FF3B8E @0.26 bottom-left. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/ios_background" />
+        </shape>
+    </item>
+
+    <item
+        android:width="520dp"
+        android:height="520dp"
+        android:gravity="top|start">
+        <shape android:shape="oval">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:endColor="#006A4DFF"
+                android:gradientRadius="50%p"
+                android:startColor="#6B6A4DFF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <item
+        android:width="480dp"
+        android:height="480dp"
+        android:gravity="top|end"
+        android:top="150dp">
+        <shape android:shape="oval">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:endColor="#000A84FF"
+                android:gradientRadius="50%p"
+                android:startColor="#520A84FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <item
+        android:width="460dp"
+        android:height="460dp"
+        android:gravity="bottom|start">
+        <shape android:shape="oval">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:endColor="#00FF3B8E"
+                android:gradientRadius="50%p"
+                android:startColor="#42FF3B8E"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>

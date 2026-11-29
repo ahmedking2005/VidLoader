@@ -17,4 +17,10 @@
     <color name="ios_fill">#E9E9EB</color>
     <color name="ios_nav_background">#F2FFFFFF</color>
     <color name="ios_primary_container">#D6EBFF</color>
+
+    <!-- v1.14: Shaghal glass tokens (light). Frosted surfaces are translucent
+         so the glow background (bg_glow) refracts through them. -->
+    <color name="glass_surface">#F2F7F7FA</color>
+    <color name="glass_fill">#E6FFFFFF</color>
+    <color name="glass_stroke">#1A000000</color>
 </resources>
