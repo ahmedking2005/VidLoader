@@ -1109,6 +1109,15 @@ class DownloadService : Service() {
             val rateLimit = DownloadSettings.rateLimit(this)
             if (rateLimit.isNotBlank()) {
                 request.addOption("--limit-rate", rateLimit)
+            } else {
+                // v1.14 perf: yt-dlp downloads DASH/HLS fragments one at a
+                // time by default (a single connection, so one slow or
+                // throttled connection caps the whole download). Four
+                // concurrent fragment connections is yt-dlp's documented
+                // throughput option and changes nothing about the output
+                // file. Skipped when the user set a rate limit, so their
+                // cap keeps its exact per-download meaning.
+                request.addOption("--concurrent-fragments", "4")
             }
             // SponsorBlock removal: YouTube URLs only. The postprocessor
             // errors on unsupported extractors, so this host gate (the same
