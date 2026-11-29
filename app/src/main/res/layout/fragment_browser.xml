@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ios_background"
     android:orientation="vertical">
 
     <LinearLayout
@@ -42,10 +43,15 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_weight="1"
+            android:background="@drawable/bg_capsule"
             android:hint="@string/browser_hint"
             android:imeOptions="actionGo"
             android:inputType="textUri"
             android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp"
             android:singleLine="true"
             android:textSize="14sp" />
 
@@ -68,7 +74,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/browser_download_page"
-            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
+            style="@style/Widget.VidLoader.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/browser_download"
@@ -76,7 +82,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/browser_detected_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.VidLoader.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp" />
@@ -92,6 +98,7 @@
         android:id="@+id/detected_panel"
         android:layout_width="match_parent"
         android:layout_height="240dp"
+        android:background="@color/ios_surface"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -112,7 +119,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/detected_close"
-                style="@style/Widget.Material3.Button.TextButton"
+                style="@style/Widget.VidLoader.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/close" />

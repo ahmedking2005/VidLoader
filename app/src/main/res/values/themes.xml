@@ -1,11 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- v1.13: iOS-style theme on the unified design tokens (see colors.xml).
+         Dark variant: values-night/themes.xml + values-night/colors.xml. -->
     <style name="Theme.VidLoader" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorOnPrimary">#FFFFFF</item>
-        <item name="colorPrimaryContainer">#BBDEFB</item>
+        <item name="colorPrimaryContainer">@color/ios_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ios_text_primary</item>
         <item name="colorSecondary">@color/accent</item>
-        <item name="android:statusBarColor">@color/primary_dark</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">@color/ios_fill</item>
+        <item name="colorOnSecondaryContainer">@color/primary</item>
+        <item name="colorSurface">@color/ios_surface</item>
+        <item name="colorOnSurface">@color/ios_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ios_surface_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/ios_text_secondary</item>
+        <item name="colorOutline">@color/ios_separator</item>
+        <item name="colorOutlineVariant">@color/ios_separator</item>
+        <item name="colorError">@color/ios_red</item>
+        <item name="android:colorBackground">@color/ios_background</item>
+        <item name="android:statusBarColor">@color/ios_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/ios_surface</item>
+        <item name="materialCardViewStyle">@style/Widget.VidLoader.Card</item>
+        <item name="materialButtonStyle">@style/Widget.VidLoader.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.VidLoader.Button.Outlined</item>
+        <item name="bottomNavigationStyle">@style/Widget.VidLoader.BottomNavigation</item>
+    </style>
+
+    <!-- Grouped iOS-style card: rounded 18dp, hairline separator, no shadow. -->
+    <style name="Widget.VidLoader.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/ios_surface</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/ios_separator</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <style name="Widget.VidLoader.Button" parent="Widget.Material3.Button">
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Full pill for the primary call-to-action buttons. -->
+    <style name="Widget.VidLoader.Button.Pill" parent="Widget.Material3.Button">
+        <item name="cornerRadius">28dp</item>
+    </style>
+
+    <!-- iOS secondary button: light grey fill, blue label (tonal). -->
+    <style name="Widget.VidLoader.Button.Outlined" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.VidLoader.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- iOS switch: green track when on, grey when off, white thumb. -->
+    <style name="Widget.VidLoader.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/ios_switch_track</item>
+        <item name="thumbTint">@color/ios_switch_thumb</item>
+    </style>
+
+    <!-- Frosted bottom bar: translucent surface colour over the app background. -->
+    <style name="Widget.VidLoader.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/ios_nav_background</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+    <style name="Widget.VidLoader.TabLayout" parent="Widget.Material3.TabLayout">
+        <item name="tabBackground">@color/ios_background</item>
+        <item name="tabIndicatorColor">@color/primary</item>
+        <item name="tabSelectedTextColor">@color/primary</item>
+        <item name="tabTextColor">@color/ios_text_secondary</item>
+    </style>
+
+    <!-- Spotlight-style capsule input: grey fill, fully rounded, no box stroke. -->
+    <style name="Widget.VidLoader.TextInputLayout" parent="Widget.Material3.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/ios_fill</item>
+        <item name="boxCornerRadiusTopStart">24dp</item>
+        <item name="boxCornerRadiusTopEnd">24dp</item>
+        <item name="boxCornerRadiusBottomStart">24dp</item>
+        <item name="boxCornerRadiusBottomEnd">24dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">2dp</item>
+        <item name="boxStrokeColor">@color/primary</item>
+        <item name="hintTextColor">@color/ios_text_secondary</item>
     </style>
 
     <!-- Invisible trampoline used by the share-sheet entry (ShareActivity). -->

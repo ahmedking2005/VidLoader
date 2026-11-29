@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v1.13 dark variant: identical token wiring, light-status-bar off.
+         All colours resolve through values-night/colors.xml. -->
+    <style name="Theme.VidLoader" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/ios_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/ios_text_primary</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">@color/ios_fill</item>
+        <item name="colorOnSecondaryContainer">@color/primary</item>
+        <item name="colorSurface">@color/ios_surface</item>
+        <item name="colorOnSurface">@color/ios_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ios_surface_elevated</item>
+        <item name="colorOnSurfaceVariant">@color/ios_text_secondary</item>
+        <item name="colorOutline">@color/ios_separator</item>
+        <item name="colorOutlineVariant">@color/ios_separator</item>
+        <item name="colorError">@color/ios_red</item>
+        <item name="android:colorBackground">@color/ios_background</item>
+        <item name="android:statusBarColor">@color/ios_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/ios_surface</item>
+        <item name="materialCardViewStyle">@style/Widget.VidLoader.Card</item>
+        <item name="materialButtonStyle">@style/Widget.VidLoader.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.VidLoader.Button.Outlined</item>
+        <item name="bottomNavigationStyle">@style/Widget.VidLoader.BottomNavigation</item>
+    </style>
+</resources>

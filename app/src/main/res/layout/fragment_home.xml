@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ios_background"
     android:orientation="vertical">
 
     <ScrollView
@@ -17,12 +18,12 @@
         android:padding="20dp">
 
         <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="24dp"
             android:src="@drawable/ic_launcher_foreground"
-            android:background="@color/launcher_bg"
+            android:background="@drawable/bg_icon_squircle"
             android:padding="10dp" />
 
         <TextView
@@ -39,10 +40,12 @@
             android:layout_marginTop="4dp"
             android:gravity="center"
             android:text="@string/home_subtitle"
-            android:textAppearance="?attr/textAppearanceBodyMedium" />
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/ios_text_secondary" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/url_layout"
+            style="@style/Widget.VidLoader.TextInputLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
@@ -59,7 +62,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/paste_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.VidLoader.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
@@ -67,6 +70,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/fetch_button"
+            style="@style/Widget.VidLoader.Button.Pill"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
@@ -77,7 +81,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/quick_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.VidLoader.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
@@ -89,7 +93,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/schedule_button"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+            style="@style/Widget.VidLoader.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"

@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ios_background"
     android:orientation="vertical">
 
     <TextView
@@ -25,23 +26,35 @@
             android:id="@+id/watch_url_input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_capsule"
             android:hint="@string/watch_url_hint"
             android:inputType="textUri"
-            android:maxLines="1" />
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp" />
 
         <EditText
             android:id="@+id/watch_label_input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_capsule"
             android:hint="@string/watch_label_hint"
             android:inputType="text"
-            android:maxLines="1" />
+            android:maxLines="1"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/watch_add_button"
+            style="@style/Widget.VidLoader.Button.Pill"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="10dp"
             android:text="@string/watch_add" />
 
         <TextView
@@ -63,7 +76,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:padding="8dp" />
+            android:padding="12dp" />
 
         <TextView
             android:id="@+id/watch_empty"
@@ -95,7 +108,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:padding="8dp" />
+            android:padding="12dp" />
 
         <TextView
             android:id="@+id/scheduled_empty"

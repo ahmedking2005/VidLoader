@@ -8,4 +8,4 @@
     android:paddingTop="14dp"
     android:paddingBottom="6dp"
     android:textAppearance="?attr/textAppearanceTitleSmall"
-    android:textColor="?attr/colorPrimary" />
+    android:textColor="@color/ios_text_secondary" />
