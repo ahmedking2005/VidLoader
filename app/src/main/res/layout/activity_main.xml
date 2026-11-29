@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- v1.14: Shaghal shell — living glow background, transparent slim header,
+     and a FLOATING glass bottom bar (rounded 28dp, side/bottom margins)
+     instead of the edge-to-edge Material bar. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ios_background"
+    android:background="@drawable/bg_glow"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/ios_background"
+        android:background="@android:color/transparent"
         app:title="@string/app_name"
+        app:titleTextAppearance="@style/TextAppearance.VidLoader.ToolbarTitle"
         app:titleTextColor="@color/ios_text_primary" />
 
     <androidx.fragment.app.FragmentContainerView
@@ -24,7 +28,11 @@
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/ios_nav_background"
-        android:elevation="8dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_glass_nav"
+        android:elevation="12dp"
         app:menu="@menu/bottom_nav" />
 </LinearLayout>

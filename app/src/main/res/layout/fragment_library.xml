@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- v1.14: Shaghal library — glow background, large title header,
+     transparent tab strip, glass cards in the lists. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/ios_background"
+    android:background="@drawable/bg_glow"
     android:orientation="vertical">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="2dp"
+        android:text="@string/nav_library"
+        android:textAppearance="@style/TextAppearance.VidLoader.LargeTitle" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/library_tabs"
         style="@style/Widget.VidLoader.TabLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent">
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
@@ -37,7 +50,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:padding="12dp" />
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp" />
 
             <TextView
                 android:id="@+id/active_empty"
@@ -61,9 +77,9 @@
                 style="@style/Widget.VidLoader.TextInputLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="10dp"
                 android:hint="@string/library_search_hint">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -86,8 +102,8 @@
                     android:id="@+id/tag_chips"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingStart="12dp"
-                    android:paddingEnd="12dp" />
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp" />
             </HorizontalScrollView>
 
             <LinearLayout
@@ -95,9 +111,9 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="16dp"
+                android:paddingStart="20dp"
                 android:paddingTop="4dp"
-                android:paddingEnd="8dp"
+                android:paddingEnd="12dp"
                 android:paddingBottom="4dp">
 
                 <TextView
@@ -133,11 +149,11 @@
                 android:id="@+id/selection_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/ios_surface"
+                android:background="@color/glass_surface"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="8dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="12dp"
                 android:visibility="gone">
 
                 <TextView
@@ -172,7 +188,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:clipToPadding="false"
-                    android:padding="12dp" />
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="16dp" />
 
                 <TextView
                     android:id="@+id/empty_text"

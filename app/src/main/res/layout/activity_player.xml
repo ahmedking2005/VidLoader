@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- v1.14: player stays pure black (immersive, like Shaghal's player);
+     the audio placeholder icon now sits in a frosted glass circle. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -26,9 +28,11 @@
         android:visibility="gone">
 
         <ImageView
-            android:layout_width="96dp"
-            android:layout_height="96dp"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:background="@drawable/bg_glass_circle"
             android:contentDescription="@null"
+            android:padding="30dp"
             android:src="@drawable/ic_music"
             app:tint="@android:color/white" />
 
