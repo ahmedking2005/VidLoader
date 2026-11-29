@@ -33,6 +33,7 @@ import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.mapper.VideoFormat
 import com.yausername.youtubedl_android.mapper.VideoInfo
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -125,19 +126,29 @@ class InfoActivity : AppCompatActivity() {
                 // Probe first: a real playlist URL opens playlist mode; a single
                 // video (even one carrying a list= parameter) stays on the
                 // normal format-picker flow.
-                val playlist = withContext(Dispatchers.IO) {
+                // v1.14 perf: the probe and the info fetch used to run
+                // SEQUENTIALLY — two full yt-dlp extractions back to back, so
+                // every single video paid for both before the format list
+                // appeared. They are independent calls (concurrent execute()
+                // is already the download engine's own pattern), so they now
+                // run in parallel and the wait becomes the longer of the two
+                // instead of their sum. Same decision, same screens.
+                withContext(Dispatchers.IO) {
                     val app = VidLoaderApp.instance
                     app.initEngineBlocking()
                     if (!app.engineReady) throw IllegalStateException("engine: ${app.engineError}")
+                }
+                val playlistDeferred = async(Dispatchers.IO) {
                     PlaylistFetcher.fetch(this@InfoActivity, videoUrl)
                 }
+                val infoDeferred = async(Dispatchers.IO) {
+                    YoutubeDL.getInstance().getInfo(videoUrl)
+                }
+                val playlist = playlistDeferred.await()
                 if (playlist != null) {
                     showPlaylist(playlist)
                 } else {
-                    val info = withContext(Dispatchers.IO) {
-                        YoutubeDL.getInstance().getInfo(videoUrl)
-                    }
-                    showInfo(info)
+                    showInfo(infoDeferred.await())
                 }
             } catch (e: Exception) {
                 binding.loading.visibility = View.GONE
