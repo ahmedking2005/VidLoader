@@ -210,25 +210,37 @@ class LibraryFragment : Fragment() {
         requireContext().startService(DownloadService.cancelJobIntent(requireContext(), item.jobId))
     }
 
+    /**
+     * v1.14 perf: the whole refresh used to run on the main thread — three
+     * JSON stores read from disk plus one ContentResolver stream open per
+     * library item to test existence — on every onResume and after every
+     * action. All of that IO now runs on Dispatchers.IO; only the render
+     * lands back on the main thread. Same data, same end state.
+     */
     private fun reload() {
         if (!::repo.isInitialized) return
-        val all = repo.load()
-        val alive = all.filter { exists(it) }
-        if (alive.size != all.size) {
-            repo.replaceAll(alive)
-        }
-        allItems = alive
-        adapter.exitSelection()
-        renderCompleted()
-        resolveMissingSizes(alive)
-
-        // Paused jobs: the repository is the source of truth (survives process
-        // death); mirror it into the shared flow the in-progress tab renders.
-        if (::pausedRepo.isInitialized) {
-            DownloadCenter.pausedJobs.value = pausedRepo.load()
-        }
-        if (::failedRepo.isInitialized) {
-            DownloadCenter.failedJobs.value = failedRepo.load()
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val (alive, paused, failed) = withContext(Dispatchers.IO) {
+                val all = repo.load()
+                val alive = all.filter { exists(appContext, it) }
+                if (alive.size != all.size) {
+                    repo.replaceAll(alive)
+                }
+                // Paused jobs: the repository is the source of truth (survives
+                // process death); mirror it into the shared flow the
+                // in-progress tab renders.
+                val paused = if (::pausedRepo.isInitialized) pausedRepo.load() else null
+                val failed = if (::failedRepo.isInitialized) failedRepo.load() else null
+                Triple(alive, paused, failed)
+            }
+            if (_binding == null) return@launch
+            paused?.let { DownloadCenter.pausedJobs.value = it }
+            failed?.let { DownloadCenter.failedJobs.value = it }
+            allItems = alive
+            adapter.exitSelection()
+            renderCompleted()
+            resolveMissingSizes(alive)
         }
     }
 
@@ -582,10 +594,13 @@ class LibraryFragment : Fragment() {
         Toast.makeText(requireContext(), R.string.failed_deleted, Toast.LENGTH_SHORT).show()
     }
 
-    private fun exists(item: LibraryItem): Boolean {
+    private fun exists(item: LibraryItem): Boolean = exists(requireContext(), item)
+
+    /** Context-taking twin of [exists] so background threads never call requireContext(). */
+    private fun exists(context: Context, item: LibraryItem): Boolean {
         return try {
             if (item.uri.startsWith("content://")) {
-                requireContext().contentResolver.openInputStream(Uri.parse(item.uri))?.use { true } ?: false
+                context.contentResolver.openInputStream(Uri.parse(item.uri))?.use { true } ?: false
             } else {
                 File(item.uri).exists()
             }
