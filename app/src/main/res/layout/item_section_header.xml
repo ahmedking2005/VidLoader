@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- v1.14: iOS grouped-list section header — small caps, secondary. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/header_text"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="14dp"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="16dp"
     android:paddingBottom="6dp"
-    android:textAppearance="?attr/textAppearanceTitleSmall"
-    android:textColor="@color/ios_text_secondary" />
+    android:textAppearance="@style/TextAppearance.VidLoader.SectionHeader" />
